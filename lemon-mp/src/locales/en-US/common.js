@@ -1,6 +1,6 @@
 /** Common texts (common.xxx) */
 export default {
-  appName: 'Lemon ERP',
+  appName: 'SnS ERP',
   tab: {
     workbench: 'Home',
     approval: 'Approvals',

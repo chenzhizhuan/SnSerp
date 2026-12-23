@@ -23,9 +23,9 @@
 
 <p align="center">
   <a href="https://erp.sns.app"><b>在线演示</b></a> ·
-  <a href="https://makesomefakenews.github.io/lemon-erp-website/"><b>官网</b></a> ·
-  <a href="https://makesomefakenews.github.io/lemon-erp-website/manual/guide/"><b>用户手册</b></a> ·
-  <a href="https://makesomefakenews.github.io/lemon-erp-website/dev/start/"><b>开发文档</b></a> ·
+  <a href="https://erp.sns.app/"><b>官网</b></a> ·
+  <a href="https://erp.sns.app/manual/guide/"><b>用户手册</b></a> ·
+  <a href="https://erp.sns.app/dev/start/"><b>开发文档</b></a> ·
   <a href="#联系方式"><b>联系我们</b></a> ·
   <a href="#english"><b>English</b></a>
 </p>
@@ -110,7 +110,7 @@
   <tr><td><b>系统平台</b></td><td>用户、部门、角色、菜单 / 按钮 / 数据权限；SaaS 多租户与行业模板；编码规则、打印模板（PDF、套打）、业务参数、自定义字段；钉钉 / 企业微信 / 飞书集成；中英文切换；系统监控与定时任务</td></tr>
 </table>
 
-每个功能的详细说明见 [用户手册](https://makesomefakenews.github.io/lemon-erp-website/manual/guide/)。
+每个功能的详细说明见 [用户手册](https://erp.sns.app/manual/guide/)。
 
 ## 系统截图
 
@@ -314,7 +314,7 @@ cp .env.example .env        # 修改其中的密码和 JWT_SECRET
 docker compose up -d --build
 ```
 
-启动完成后访问 http://localhost（端口见 `.env` 中的 `WEB_PORT`）。构建、推送镜像使用 `./docker/build.sh`，详见 [Docker 部署](https://makesomefakenews.github.io/lemon-erp-website/dev/deploy/docker)。
+启动完成后访问 http://localhost（端口见 `.env` 中的 `WEB_PORT`）。构建、推送镜像使用 `./docker/build.sh`，详见 [Docker 部署](https://erp.sns.app/dev/deploy/docker)。
 
 不想在服务器上编译时，可以直接使用 [GitHub Packages](https://github.com/MakeSomeFakeNews?tab=packages&repo_name=lemon-erp) 中已构建好的镜像（支持 x86 和 ARM）：从 [Releases](https://github.com/chenzhizhuan/SnSerp/releases/latest) 下载 `lemon-erp-docker-<版本>.zip`，解压后：
 
@@ -367,7 +367,7 @@ location /api/ {
 }
 ```
 
-使用 AI 问数时还需要为 `/api/ai/` 关闭代理缓冲，见 [Nginx 配置](https://makesomefakenews.github.io/lemon-erp-website/dev/deploy/nginx)。
+使用 AI 问数时还需要为 `/api/ai/` 关闭代理缓冲，见 [Nginx 配置](https://erp.sns.app/dev/deploy/nginx)。
 
 </details>
 
@@ -422,7 +422,7 @@ lemon-erp
 - **全部功能标准**：供应链、仓储、生产、质量、财务、人力、客户、项目、商务智能、AI，没有任何模块收费或闭源
 - **没有功能限制**：没有授权码和激活，系统本身不限制用户数、租户数和单据量，也没有隐藏的高级功能
 - **免费商用**：遵守 [Apache-2.0](LICENSE) 协议，个人与企业都可以免费使用、修改、二次开发和商业部署，使用时保留原作者版权声明与许可证文件即可
-- **文档同样开放**：250 多页 [用户手册](https://makesomefakenews.github.io/lemon-erp-website/manual/guide/) 和 [开发文档](https://makesomefakenews.github.io/lemon-erp-website/dev/start/)、Docker 一键部署脚本全部公开
+- **文档同样开放**：250 多页 [用户手册](https://erp.sns.app/manual/guide/) 和 [开发文档](https://erp.sns.app/dev/start/)、Docker 一键部署脚本全部公开
 
 如果觉得数脑思ERP 不错，请点一个 **Star**，也欢迎推荐给身边做生意、办工厂、做软件的朋友。
 
@@ -436,7 +436,7 @@ lemon-erp
 - Chinese and English UI, demo mode, Docker one-click deployment
 - Every feature and every line of source code is open: no paid edition, no hidden modules, no license keys; Apache-2.0 licensed, free for commercial use
 
-Online demo: https://erp.sns.app (tenant「数脑思科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: 285625881@qq.com
+Online demo: https://erp.sns.app (tenant「数脑思科技」, `admin` / `admin123`) · Documentation: https://erp.sns.app/ · Contact: 285625881@qq.com
 
 ---
 

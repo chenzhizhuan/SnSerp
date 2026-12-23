@@ -11,7 +11,7 @@
       </linearGradient>
     </defs>
     <rect width="32" height="32" rx="8" :fill="`url(#${gid}-bg)`" />
-    <!-- 柠檬切片：果皮、果肉、八瓣 -->
+    <!-- 数脑思切片：果皮、果肉、八瓣 -->
     <circle cx="15" cy="17.5" r="9.2" fill="#fff" />
     <circle cx="15" cy="17.5" r="7.6" fill="#fff3bf" />
     <g stroke="#fff" stroke-width="1.15" stroke-linecap="round">

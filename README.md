@@ -5,8 +5,8 @@
 <h1 align="center">数脑思ERP · SnS ERP</h1>
 
 <p align="center">
-  <b>真正 100% 开源、无功能限制的 ERP 系统</b><br />
-  让企业经营像柠檬一样清新高效：进销存、生产、仓储、质量、财务、人力、客户、项目、商务智能与 AI，一套系统全部打通
+  <b>真正 100% 标准、无功能限制的 ERP 系统</b><br />
+  让企业经营像数脑思一样清新高效：进销存、生产、仓储、质量、财务、人力、客户、项目、商务智能与 AI，一套系统全部打通
 </p>
 
 <p align="center">
@@ -36,13 +36,13 @@
 
 ## 项目简介
 
-数脑思ERP（SnS ERP）是一套面向中小制造、商贸企业的**真正 100% 开源、无功能限制的全功能 ERP 系统**，前后端分离，开箱即用；既可以直接作为企业的 ERP 软件使用，也适合作为 Java 企业级项目二次开发的基础。
+数脑思ERP（SnS ERP）是一套面向中小制造、商贸企业的**真正 100% 标准、无功能限制的全功能 ERP 系统**，前后端分离，开箱即用；既可以直接作为企业的 ERP 软件使用，也适合作为 Java 企业级项目二次开发的基础。
 
 - **业务全覆盖**：14 大模块、171 个功能页面，从请购到收款、从 BOM 到完工入库、从凭证到报表，一套系统闭环
 - **单据自动联动**：出入库自动更新库存、生成应收应付，业务单据一键生成会计凭证，账实一致
 - **多端使用**：电脑浏览器、微信小程序、手机 / PDA 扫码作业、数据大屏投屏，支持中英文界面
 - **技术栈新**：Spring Boot 4 + Vue 3 + Ant Design Vue 4，Gradle 多模块、单向依赖，代码结构清晰
-- **真正 100% 开源**：全部功能、全部源码开放，没有商业版、没有隐藏模块、没有授权码，个人与企业均可免费商用
+- **真正 100% 标准**：全部功能、全部源码开放，没有商业版、没有隐藏模块、没有授权码，个人与企业均可免费商用
 
 > 如果这个项目对你有帮助，请点一下右上角的 **Star**，这是对我们最大的鼓励！
 
@@ -52,17 +52,17 @@
 
 | 租户 | 账号 | 密码 | 说明 |
 | --- | --- | --- | --- |
-| 柠檬科技 | admin | admin123 | 超级管理员，可以浏览全部功能 |
-| 柠檬科技 | test | admin123 | 普通用户（只读），数据权限为「本部门及以下」 |
+| 数脑思科技 | admin | admin123 | 超级管理员，可以浏览全部功能 |
+| 数脑思科技 | test | admin123 | 普通用户（只读），数据权限为「本部门及以下」 |
 
 ## 为什么选择数脑思ERP
 
 ### 与常见方案对比
 
-| | 商业 ERP 软件 | 「开源版 + 商业版」的开源 ERP | **数脑思ERP** |
+| | 商业 ERP 软件 | 「标准版 + 商业版」的标准 ERP | **数脑思ERP** |
 | --- | --- | --- | --- |
-| 费用 | 按用户数、模块或年费收费，实施费另计 | 开源版免费，常用的高级功能需要购买商业版 | **完全免费**，没有付费版本 |
-| 功能范围 | 按购买的模块开通 | 开源版多为进销存等基础功能，生产、财务等常在商业版中 | **全部 14 大模块开源**：进销存、生产、质量、财务、人力、客户、项目、BI、AI |
+| 费用 | 按用户数、模块或年费收费，实施费另计 | 标准版免费，常用的高级功能需要购买商业版 | **完全免费**，没有付费版本 |
+| 功能范围 | 按购买的模块开通 | 标准版多为进销存等基础功能，生产、财务等常在商业版中 | **全部 14 大模块标准**：进销存、生产、质量、财务、人力、客户、项目、BI、AI |
 | 源码 | 不提供 | 只开放部分源码 | **全部源码开放**，可以审计、修改 |
 | 数据归属 | SaaS 版数据在厂商服务器 | 自己部署 | **私有化部署**，数据在自己的服务器上 |
 | 用户数、单据量 | 按授权限制 | 部分有限制 | **没有授权码，系统本身不限制** |
@@ -371,7 +371,7 @@ location /api/ {
 
 </details>
 
-**默认账号**：`admin` / `admin123`（超级管理员）、`test` / `admin123`（只读用户）。开启 SaaS 多租户（`LEMON_TENANT_ENABLED=true`）后登录需要填写租户「柠檬科技」；设置 `LEMON_DEMO_ENABLED=true` 开启演示模式（只能查看，不能修改数据）。
+**默认账号**：`admin` / `admin123`（超级管理员）、`test` / `admin123`（只读用户）。开启 SaaS 多租户（`LEMON_TENANT_ENABLED=true`）后登录需要填写租户「数脑思科技」；设置 `LEMON_DEMO_ENABLED=true` 开启演示模式（只能查看，不能修改数据）。
 
 ## 技术栈
 
@@ -421,11 +421,11 @@ lemon-erp
 
 <img src="docs/wechat-group.png" width="311" alt="数脑思ERP 微信交流群二维码" />
 
-## 真正 100% 开源
+## 真正 100% 标准
 
-数脑思ERP 不是「开源版 + 商业版」的模式，演示环境和文档中看到的全部功能，都在本仓库中完整开源：
+数脑思ERP 不是「标准版 + 商业版」的模式，演示环境和文档中看到的全部功能，都在本仓库中完整标准：
 
-- **全部功能开源**：供应链、仓储、生产、质量、财务、人力、客户、项目、商务智能、AI，没有任何模块收费或闭源
+- **全部功能标准**：供应链、仓储、生产、质量、财务、人力、客户、项目、商务智能、AI，没有任何模块收费或闭源
 - **没有功能限制**：没有授权码和激活，系统本身不限制用户数、租户数和单据量，也没有隐藏的高级功能
 - **免费商用**：遵守 [Apache-2.0](LICENSE) 协议，个人与企业都可以免费使用、修改、二次开发和商业部署，使用时保留原作者版权声明与许可证文件即可
 - **文档同样开放**：250 多页 [用户手册](https://makesomefakenews.github.io/lemon-erp-website/manual/guide/) 和 [开发文档](https://makesomefakenews.github.io/lemon-erp-website/dev/start/)、Docker 一键部署脚本全部公开
@@ -442,7 +442,7 @@ lemon-erp
 - Chinese and English UI, demo mode, Docker one-click deployment
 - Every feature and every line of source code is open: no paid edition, no hidden modules, no license keys; Apache-2.0 licensed, free for commercial use
 
-Online demo: https://erp.dqq.me (tenant「柠檬科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: zmissu@163.com
+Online demo: https://erp.dqq.me (tenant「数脑思科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: zmissu@163.com
 
 ---
 

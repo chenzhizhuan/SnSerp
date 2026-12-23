@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://erp.dqq.me"><b>在线演示</b></a> ·
+  <a href="https://erp.sns.app"><b>在线演示</b></a> ·
   <a href="https://makesomefakenews.github.io/lemon-erp-website/"><b>官网</b></a> ·
   <a href="https://makesomefakenews.github.io/lemon-erp-website/manual/guide/"><b>用户手册</b></a> ·
   <a href="https://makesomefakenews.github.io/lemon-erp-website/dev/start/"><b>开发文档</b></a> ·
@@ -48,7 +48,7 @@
 
 ## 在线演示
 
-演示地址：**https://erp.dqq.me**（演示环境只能查看，不能新增、修改、删除数据）
+演示地址：**https://erp.sns.app**（演示环境只能查看，不能新增、修改、删除数据）
 
 | 租户 | 账号 | 密码 | 说明 |
 | --- | --- | --- | --- |
@@ -409,17 +409,11 @@ lemon-erp
 
 商务合作、定制开发、部署实施或使用中遇到问题，欢迎联系：
 
-- 电话：17701123202
-- 微信：ZHZYM23
-- 邮箱：zmissu@163.com
+- 电话：13532411727
+- 微信：chenzhizhuan
+- 邮箱：285625881@qq.com
 
 也欢迎在 [Issues](https://github.com/chenzhizhuan/SnSerp/issues) 中反馈问题和建议，或提交 Pull Request 一起完善。
-
-### 数脑思ERP 微信交流群
-
-用微信扫描下方二维码入群。若二维码已过期，可添加上方微信联系入群。
-
-<img src="docs/wechat-group.png" width="311" alt="数脑思ERP 微信交流群二维码" />
 
 ## 真正 100% 标准
 
@@ -434,7 +428,7 @@ lemon-erp
 
 ## English
 
-**SnS ERP** is a truly 100% open-source, full-featured **ERP system** with no paid edition and no feature restrictions, for small and medium-sized manufacturers and distributors, built with **Spring Boot 4 + Vue 3 + Ant Design Vue 4**. It covers purchasing, sales, inventory and warehouse management (**WMS**), manufacturing execution (**MES**: BOM, MRP, work orders, shop-floor reporting), quality management (**QMS**), accounting and finance, **CRM**, human resources (**HRM**, payroll, attendance), project management, business intelligence (**BI**) and **AI** assistants. Documents flow between modules automatically: stock movements update inventory and generate receivables/payables, and business documents generate accounting vouchers.
+**Lemon ERP** is a truly 100% standard, full-featured **ERP system** with no paid edition and no feature restrictions, for small and medium-sized manufacturers and distributors, built with **Spring Boot 4 + Vue 3 + Ant Design Vue 4**. It covers purchasing, sales, inventory and warehouse management (**WMS**), manufacturing execution (**MES**: BOM, MRP, work orders, shop-floor reporting), quality management (**QMS**), accounting and finance, **CRM**, human resources (**HRM**, payroll, attendance), project management, business intelligence (**BI**) and **AI** assistants. Documents flow between modules automatically: stock movements update inventory and generate receivables/payables, and business documents generate accounting vouchers.
 
 - Visual approval workflow (Flowable), SaaS multi-tenancy, menu / button / API permissions and department-level data permissions
 - AI assistants with DeepSeek, Qwen, GLM, Kimi or Doubao: natural-language data queries, document recognition, data cleansing and business reports
@@ -442,7 +436,7 @@ lemon-erp
 - Chinese and English UI, demo mode, Docker one-click deployment
 - Every feature and every line of source code is open: no paid edition, no hidden modules, no license keys; Apache-2.0 licensed, free for commercial use
 
-Online demo: https://erp.dqq.me (tenant「数脑思科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: zmissu@163.com
+Online demo: https://erp.sns.app (tenant「数脑思科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: 285625881@qq.com
 
 ---
 

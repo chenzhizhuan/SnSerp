@@ -1167,6 +1167,6 @@ lemon-erp
 
 ## 微信交流群
 
-用微信扫码加入数脑思ERP 交流群。若二维码已过期，可添加微信 **ZHZYM23** 联系入群。
+用微信扫码加入数脑思ERP 交流群。若二维码已过期，可添加微信 **chenzhizhuan** 联系入群。
 
 <img src="wechat-group.png" width="311" alt="数脑思ERP 微信交流群二维码" />

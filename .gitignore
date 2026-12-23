@@ -52,3 +52,6 @@ docker/.env
 
 ### 宣传视频 ###
 /docs/video/
+
+# === Agent ===
+.temp/

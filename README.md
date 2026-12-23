@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MakeSomeFakeNews/lemon-erp/actions/workflows/ci.yml"><img src="https://github.com/MakeSomeFakeNews/lemon-erp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/MakeSomeFakeNews/lemon-erp/releases/latest"><img src="https://img.shields.io/github/v/release/MakeSomeFakeNews/lemon-erp" alt="release" /></a>
-  <a href="https://github.com/MakeSomeFakeNews/lemon-erp/stargazers"><img src="https://img.shields.io/github/stars/MakeSomeFakeNews/lemon-erp?style=flat&logo=github" alt="stars" /></a>
+  <a href="https://github.com/chenzhizhuan/SnSerp/actions/workflows/ci.yml"><img src="https://github.com/chenzhizhuan/SnSerp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/chenzhizhuan/SnSerp/releases/latest"><img src="https://img.shields.io/github/v/release/chenzhizhuan/SnSerp" alt="release" /></a>
+  <a href="https://github.com/chenzhizhuan/SnSerp/stargazers"><img src="https://img.shields.io/github/stars/chenzhizhuan/SnSerp?style=flat&logo=github" alt="stars" /></a>
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license" />
   <img src="https://img.shields.io/badge/Java-17-orange.svg" alt="java" />
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen.svg" alt="spring boot" />
@@ -316,11 +316,11 @@ docker compose up -d --build
 
 启动完成后访问 http://localhost（端口见 `.env` 中的 `WEB_PORT`）。构建、推送镜像使用 `./docker/build.sh`，详见 [Docker 部署](https://makesomefakenews.github.io/lemon-erp-website/dev/deploy/docker)。
 
-不想在服务器上编译时，可以直接使用 [GitHub Packages](https://github.com/MakeSomeFakeNews?tab=packages&repo_name=lemon-erp) 中已构建好的镜像（支持 x86 和 ARM）：从 [Releases](https://github.com/MakeSomeFakeNews/lemon-erp/releases/latest) 下载 `lemon-erp-docker-<版本>.zip`，解压后：
+不想在服务器上编译时，可以直接使用 [GitHub Packages](https://github.com/MakeSomeFakeNews?tab=packages&repo_name=lemon-erp) 中已构建好的镜像（支持 x86 和 ARM）：从 [Releases](https://github.com/chenzhizhuan/SnSerp/releases/latest) 下载 `lemon-erp-docker-<版本>.zip`，解压后：
 
 ```bash
 cd docker
-cp .env.example .env        # 已填好镜像地址 ghcr.io/makesomefakenews/lemon-erp，修改密码和 JWT_SECRET 即可
+cp .env.example .env        # 已填好镜像地址 ghcr.io/chenzhizhuan/SnSerp，修改密码和 JWT_SECRET 即可
 docker compose up -d
 ```
 
@@ -413,7 +413,7 @@ lemon-erp
 - 微信：ZHZYM23
 - 邮箱：zmissu@163.com
 
-也欢迎在 [Issues](https://github.com/MakeSomeFakeNews/lemon-erp/issues) 中反馈问题和建议，或提交 Pull Request 一起完善。
+也欢迎在 [Issues](https://github.com/chenzhizhuan/SnSerp/issues) 中反馈问题和建议，或提交 Pull Request 一起完善。
 
 ### 柠檬ERP 微信交流群
 

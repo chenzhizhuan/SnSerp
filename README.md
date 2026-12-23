@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="lemon-web/public/favicon.svg" width="96" alt="柠檬ERP" />
+  <img src="lemon-web/public/favicon.svg" width="96" alt="数脑思ERP" />
 </p>
 
-<h1 align="center">柠檬ERP · Lemon ERP</h1>
+<h1 align="center">数脑思ERP · SnS ERP</h1>
 
 <p align="center">
   <b>真正 100% 标准、智能的 ERP 系统</b><br />
-  让企业经营像柠檬一样清新高效：进销存、生产、仓储、质量、财务、人力、客户、项目、商务智能与 AI，一套系统全部打通
+  让企业经营像数脑思一样清新高效：进销存、生产、仓储、质量、财务、人力、客户、项目、商务智能与 AI，一套系统全部打通
 </p>
 
 <p align="center">
@@ -31,12 +31,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.jpg" alt="柠檬ERP 工作台" />
+  <img src="docs/screenshots/dashboard.jpg" alt="数脑思ERP 工作台" />
 </p>
 
 ## 项目简介
 
-柠檬ERP（Lemon ERP）是一套面向中小制造、商贸企业的**真正 100% 标准、智能的全功能 ERP 系统**，前后端分离，开箱即用；既可以直接作为企业的 ERP 软件使用，也适合作为 Java 企业级项目二次开发的基础。
+数脑思ERP（SnS ERP）是一套面向中小制造、商贸企业的**真正 100% 标准、智能的全功能 ERP 系统**，前后端分离，开箱即用；既可以直接作为企业的 ERP 软件使用，也适合作为 Java 企业级项目二次开发的基础。
 
 - **业务全覆盖**：14 大模块、171 个功能页面，从请购到收款、从 BOM 到完工入库、从凭证到报表，一套系统闭环
 - **单据自动联动**：出入库自动更新库存、生成应收应付，业务单据一键生成会计凭证，账实一致
@@ -52,14 +52,14 @@
 
 | 租户 | 账号 | 密码 | 说明 |
 | --- | --- | --- | --- |
-| 柠檬科技 | admin | admin123 | 超级管理员，可以浏览全部功能 |
-| 柠檬科技 | test | admin123 | 普通用户（只读），数据权限为「本部门及以下」 |
+| 数脑思科技 | admin | admin123 | 超级管理员，可以浏览全部功能 |
+| 数脑思科技 | test | admin123 | 普通用户（只读），数据权限为「本部门及以下」 |
 
-## 为什么选择柠檬ERP
+## 为什么选择数脑思ERP
 
 ### 与常见方案对比
 
-| | 商业 ERP 软件 | 「标准版 + 商业版」的标准 ERP | **柠檬ERP** |
+| | 商业 ERP 软件 | 「标准版 + 商业版」的标准 ERP | **数脑思ERP** |
 | --- | --- | --- | --- |
 | 费用 | 按用户数、模块或年费收费，实施费另计 | 标准版免费，常用的高级功能需要购买商业版 | **完全免费**，没有付费版本 |
 | 功能范围 | 按购买的模块开通 | 标准版多为进销存等基础功能，生产、财务等常在商业版中 | **全部 14 大模块标准**：进销存、生产、质量、财务、人力、客户、项目、BI、AI |
@@ -294,11 +294,11 @@
 
 **业务架构**：蓝色虚线是模块内的业务流程，灰色虚线是跨模块的自动联动（生成下游单据、更新库存、生成应收应付与凭证）。
 
-![柠檬ERP 业务架构图](docs/architecture/business.png)
+![数脑思ERP 业务架构图](docs/architecture/business.png)
 
 **技术架构**
 
-![柠檬ERP 技术架构图](docs/architecture/tech.png)
+![数脑思ERP 技术架构图](docs/architecture/tech.png)
 
 ## 快速开始
 
@@ -371,7 +371,7 @@ location /api/ {
 
 </details>
 
-**默认账号**：`admin` / `admin123`（超级管理员）、`test` / `admin123`（只读用户）。开启 SaaS 多租户（`LEMON_TENANT_ENABLED=true`）后登录需要填写租户「柠檬科技」；设置 `LEMON_DEMO_ENABLED=true` 开启演示模式（只能查看，不能修改数据）。
+**默认账号**：`admin` / `admin123`（超级管理员）、`test` / `admin123`（只读用户）。开启 SaaS 多租户（`LEMON_TENANT_ENABLED=true`）后登录需要填写租户「数脑思科技」；设置 `LEMON_DEMO_ENABLED=true` 开启演示模式（只能查看，不能修改数据）。
 
 ## 技术栈
 
@@ -415,26 +415,26 @@ lemon-erp
 
 也欢迎在 [Issues](https://github.com/chenzhizhuan/SnSerp/issues) 中反馈问题和建议，或提交 Pull Request 一起完善。
 
-### 柠檬ERP 微信交流群
+### 数脑思ERP 微信交流群
 
 用微信扫描下方二维码入群。若二维码已过期，可添加上方微信联系入群。
 
-<img src="docs/wechat-group.png" width="311" alt="柠檬ERP 微信交流群二维码" />
+<img src="docs/wechat-group.png" width="311" alt="数脑思ERP 微信交流群二维码" />
 
 ## 真正 100% 标准
 
-柠檬ERP 不是「标准版 + 商业版」的模式，演示环境和文档中看到的全部功能，都在本仓库中完整标准：
+数脑思ERP 不是「标准版 + 商业版」的模式，演示环境和文档中看到的全部功能，都在本仓库中完整标准：
 
 - **全部功能标准**：供应链、仓储、生产、质量、财务、人力、客户、项目、商务智能、AI，没有任何模块收费或闭源
 - **没有功能限制**：没有授权码和激活，系统本身不限制用户数、租户数和单据量，也没有隐藏的高级功能
 - **免费商用**：遵守 [Apache-2.0](LICENSE) 协议，个人与企业都可以免费使用、修改、二次开发和商业部署，使用时保留原作者版权声明与许可证文件即可
 - **文档同样开放**：250 多页 [用户手册](https://makesomefakenews.github.io/lemon-erp-website/manual/guide/) 和 [开发文档](https://makesomefakenews.github.io/lemon-erp-website/dev/start/)、Docker 一键部署脚本全部公开
 
-如果觉得柠檬ERP 不错，请点一个 **Star**，也欢迎推荐给身边做生意、办工厂、做软件的朋友。
+如果觉得数脑思ERP 不错，请点一个 **Star**，也欢迎推荐给身边做生意、办工厂、做软件的朋友。
 
 ## English
 
-**Lemon ERP** is a truly 100% open-source, full-featured **ERP system** with no paid edition and no feature restrictions, for small and medium-sized manufacturers and distributors, built with **Spring Boot 4 + Vue 3 + Ant Design Vue 4**. It covers purchasing, sales, inventory and warehouse management (**WMS**), manufacturing execution (**MES**: BOM, MRP, work orders, shop-floor reporting), quality management (**QMS**), accounting and finance, **CRM**, human resources (**HRM**, payroll, attendance), project management, business intelligence (**BI**) and **AI** assistants. Documents flow between modules automatically: stock movements update inventory and generate receivables/payables, and business documents generate accounting vouchers.
+**SnS ERP** is a truly 100% open-source, full-featured **ERP system** with no paid edition and no feature restrictions, for small and medium-sized manufacturers and distributors, built with **Spring Boot 4 + Vue 3 + Ant Design Vue 4**. It covers purchasing, sales, inventory and warehouse management (**WMS**), manufacturing execution (**MES**: BOM, MRP, work orders, shop-floor reporting), quality management (**QMS**), accounting and finance, **CRM**, human resources (**HRM**, payroll, attendance), project management, business intelligence (**BI**) and **AI** assistants. Documents flow between modules automatically: stock movements update inventory and generate receivables/payables, and business documents generate accounting vouchers.
 
 - Visual approval workflow (Flowable), SaaS multi-tenancy, menu / button / API permissions and department-level data permissions
 - AI assistants with DeepSeek, Qwen, GLM, Kimi or Doubao: natural-language data queries, document recognition, data cleansing and business reports
@@ -442,8 +442,8 @@ lemon-erp
 - Chinese and English UI, demo mode, Docker one-click deployment
 - Every feature and every line of source code is open: no paid edition, no hidden modules, no license keys; Apache-2.0 licensed, free for commercial use
 
-Online demo: https://erp.dqq.me (tenant「柠檬科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: zmissu@163.com
+Online demo: https://erp.dqq.me (tenant「数脑思科技」, `admin` / `admin123`) · Documentation: https://makesomefakenews.github.io/lemon-erp-website/ · Contact: zmissu@163.com
 
 ---
 
-<p align="center">Apache License 2.0 © 2026 柠檬ERP</p>
+<p align="center">Apache License 2.0 © 2026 数脑思ERP</p>

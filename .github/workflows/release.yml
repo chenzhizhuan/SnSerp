@@ -31,10 +31,10 @@ jobs:
         include:
           - name: backend
             dockerfile: docker/backend.Dockerfile
-            title: 数脑思ERP 后端
+            title: 数脑思 Ai+ERP 后端
           - name: web
             dockerfile: docker/web.Dockerfile
-            title: 数脑思ERP 前端（Nginx）
+            title: 数脑思 Ai+ERP 前端（Nginx）
     steps:
       - uses: actions/checkout@v5
         with:

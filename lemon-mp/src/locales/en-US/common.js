@@ -1,6 +1,6 @@
 /** Common texts (common.xxx) */
 export default {
-  appName: 'SnS ERP',
+  appName: 'SnS Ai+ERP',
   tab: {
     workbench: 'Home',
     approval: 'Approvals',

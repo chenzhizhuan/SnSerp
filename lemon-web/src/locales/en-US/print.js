@@ -214,7 +214,7 @@ export default {
     person: 'John Doe'
   },
   common: {
-    defaultCompany: 'SnS ERP',
+    defaultCompany: 'SnS Ai+ERP',
     print: 'Print',
     generating: 'Generating print file…'
   },

@@ -1,6 +1,6 @@
-# 智屿ERP 开发文档
+# 智屿 Ai+ERP 开发文档
 
-本文档介绍智屿ERP 的功能细节、架构设计与二次开发约定。项目简介、截图与快速开始见根目录 [README](../README.md)。
+本文档介绍智屿 Ai+ERP 的功能细节、架构设计与二次开发约定。项目简介、截图与快速开始见根目录 [README](../README.md)。
 
 | 端 | 技术栈 |
 | --- | --- |
@@ -1167,6 +1167,6 @@ lemon-erp
 
 ## 微信交流群
 
-用微信扫码加入智屿ERP 交流群。若二维码已过期，可添加微信 **chenzhizhuan** 联系入群。
+用微信扫码加入智屿 Ai+ERP 交流群。若二维码已过期，可添加微信 **chenzhizhuan** 联系入群。
 
-<img src="wechat-group.png" width="311" alt="智屿ERP 微信交流群二维码" />
+<img src="wechat-group.png" width="311" alt="智屿 Ai+ERP 微信交流群二维码" />

@@ -1,6 +1,6 @@
 /** 通用文字（common.xxx） */
 export default {
-  appName: '智屿ERP',
+  appName: '智屿 Ai+ERP',
   tab: {
     workbench: '工作台',
     approval: '审批',

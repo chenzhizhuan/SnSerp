@@ -214,7 +214,7 @@ export default {
     person: 'John Doe'
   },
   common: {
-    defaultCompany: 'ZY ERP',
+    defaultCompany: 'ZY Ai+ERP',
     print: 'Print',
     generating: 'Generating print file…'
   },

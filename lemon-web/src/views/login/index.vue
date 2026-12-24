@@ -43,7 +43,7 @@
           <AppLogo :size="48" />
           <div>
             <div class="brand-name">{{ configStore.systemName }}</div>
-            <div class="brand-en">ZY ERP</div>
+            <div class="brand-en">ZY Ai+ERP</div>
           </div>
         </div>
         <h1 class="brand-title">{{ $t('login.brandLine1') }}<br />{{ $t('login.brandLine2') }}<span class="highlight">{{ $t('login.brandHighlight') }}</span></h1>

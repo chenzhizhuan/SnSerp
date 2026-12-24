@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 构建智屿ERP 的后端、前端镜像，可选推送到镜像仓库
+# 构建智屿 Ai+ERP 的后端、前端镜像，可选推送到镜像仓库
 #
 #   ./docker/build.sh                                  # 构建 lemon-erp-backend:latest、lemon-erp-web:latest
 #   ./docker/build.sh -t 1.3.1                         # 指定标签

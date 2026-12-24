@@ -214,7 +214,7 @@ export default {
     person: '张三'
   },
   common: {
-    defaultCompany: '智屿ERP',
+    defaultCompany: '智屿 Ai+ERP',
     print: '打印',
     generating: '正在生成打印文件…'
   },

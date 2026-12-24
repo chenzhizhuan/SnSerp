@@ -1,6 +1,6 @@
 /** Common texts (common.xxx) */
 export default {
-  appName: 'ZY ERP',
+  appName: 'ZY Ai+ERP',
   tab: {
     workbench: 'Home',
     approval: 'Approvals',

@@ -1,7 +1,7 @@
 {
-  "name": "数脑思ERP",
+  "name": "智屿ERP",
   "appid": "",
-  "description": "数脑思ERP 移动端：审批、员工自助、销售外勤、扫码作业",
+  "description": "智屿ERP 移动端：审批、员工自助、销售外勤、扫码作业",
   "versionName": "1.3.1",
   "versionCode": "131",
   "locale": "zh-Hans",
@@ -20,7 +20,7 @@
     }
   },
   "h5": {
-    "title": "SnS ERP",
+    "title": "ZY ERP",
     "router": {
       "mode": "hash"
     }

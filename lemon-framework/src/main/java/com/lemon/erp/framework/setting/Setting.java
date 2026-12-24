@@ -7,7 +7,7 @@ package com.lemon.erp.framework.setting;
  */
 public enum Setting {
 
-    SYSTEM_NAME("sys.name", Group.BASIC, "framework.label.setting.systemName", SettingType.TEXT, null, "智屿ERP", null, 1, 30, // i18n-ignore 默认值，未修改时登录页按语言显示 framework.label.defaultSystemName
+    SYSTEM_NAME("sys.name", Group.BASIC, "framework.label.setting.systemName", SettingType.TEXT, null, "数脑思ERP", null, 1, 30, // i18n-ignore 默认值，未修改时登录页按语言显示 framework.label.defaultSystemName
             "framework.label.setting.systemName.remark"),
     SHOW_DEMO_ACCOUNT("sys.showDemoAccount", Group.BASIC, "framework.label.setting.showDemoAccount", SettingType.BOOL, null, "false", null, 0, 0,
             "framework.label.setting.showDemoAccount.remark"),

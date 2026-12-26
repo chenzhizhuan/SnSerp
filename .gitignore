@@ -67,3 +67,6 @@ docker/.env
 /docs-manual/docs/public/images/
 __pycache__/
 *.pyc
+
+# 服务器本地目录：手册构建产物 scp 到服务器 docker/manual，不入库
+/docker/manual/

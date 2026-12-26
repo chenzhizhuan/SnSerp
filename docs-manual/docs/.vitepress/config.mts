@@ -91,7 +91,7 @@ export default withMermaid(
           image: { src: '/logo.svg', alt: BRAND.name },
           actions: [
             { theme: 'brand', text: '开始阅读', link: '/guide/' },
-            { theme: 'alt', text: '在线演示', link: BRAND.demoUrl }
+            { theme: 'alt', text: '马上使用', link: BRAND.demoUrl }
           ]
         }
       }
@@ -107,7 +107,7 @@ export default withMermaid(
           activeMatch:
             '^/(guide|scm|wms|mes|qms|fin|crm|pm|hr|bi|ai|workflow|portal|mobile|miniapp|system|monitor|faq)/'
         },
-        { text: '在线演示', link: BRAND.demoUrl }
+        { text: '马上使用', link: BRAND.demoUrl }
       ],
       sidebar,
       outline: { level: [2, 3], label: '本页目录' },

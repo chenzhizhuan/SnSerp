@@ -55,3 +55,18 @@ docker/.env
 
 # === Agent ===
 .temp/
+
+# äº¤æ¥æ–‡æ¡£ï¼šç•™ä»“åº“æ ¹æ–¹ä¾¿éšæ‰‹æ›´æ–°ï¼Œä½†æ°¸ä¹…ä¸å…¥åº“
+/äº¤æ¥æ–‡æ¡£.md
+
+# === ç”¨æˆ·æ‰‹å†Œï¼ˆdocs-manualï¼‰===
+# æºç ä¸åŸå§‹å›¾å…¥åº“ï¼›node_modules / æ„å»ºäº§ç‰© / ç”Ÿæˆå›¾ï¼ˆåˆ‡å“ç‰Œä¼šäº’ç›¸è¦†ç›–ï¼‰ä¸å…¥åº“
+/docs-manual/node_modules/
+/docs-manual/docs/.vitepress/dist/
+/docs-manual/docs/.vitepress/cache/
+/docs-manual/docs/public/images/
+__pycache__/
+*.pyc
+
+# ·şÎñÆ÷±¾µØÄ¿Â¼£ºÊÖ²á¹¹½¨²úÎï scp µ½·şÎñÆ÷ docker/manual£¬²»Èë¿â
+/docker/manual/

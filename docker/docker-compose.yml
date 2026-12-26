@@ -85,6 +85,9 @@ services:
         condition: service_healthy
     ports:
       - "${WEB_PORT:-80}:80"
+    # 用户手册（VitePress 构建产物，部署时 scp 到 docker/manual）：随 web 容器挂在 /manual/
+    volumes:
+      - ./manual:/usr/share/nginx/html/manual:ro
 
 volumes:
   mysql-data:

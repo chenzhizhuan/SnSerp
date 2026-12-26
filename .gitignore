@@ -55,3 +55,15 @@ docker/.env
 
 # === Agent ===
 .temp/
+
+# 交接文档：留仓库根方便随手更新，但永久不入库
+/交接文档.md
+
+# === 用户手册（docs-manual）===
+# 源码与原始图入库；node_modules / 构建产物 / 生成图（切品牌会互相覆盖）不入库
+/docs-manual/node_modules/
+/docs-manual/docs/.vitepress/dist/
+/docs-manual/docs/.vitepress/cache/
+/docs-manual/docs/public/images/
+__pycache__/
+*.pyc

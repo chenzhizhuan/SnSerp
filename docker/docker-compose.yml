@@ -86,10 +86,11 @@ services:
     ports:
       - "${WEB_PORT:-80}:80"
     # 用户手册（VitePress 构建产物，部署时 scp 到 docker/manual）：随 web 容器挂在 /manual/
-    # nginx 配置也挂载进来，改配置只需重启 web，不用重建镜像
+    # nginx 配置按目录挂载（docker/nginx/default.conf）：单文件挂载在 git 更新换 inode 后会读到旧内容，
+    # 目录挂载按路径实时解析，改配置后 docker exec <web> nginx -s reload 即生效，无需重建
     volumes:
       - ./manual:/usr/share/nginx/html/manual:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx:/etc/nginx/conf.d:ro
 
 volumes:
   mysql-data:

@@ -133,9 +133,16 @@ def process_image(src, dst, boxes, brand, report):
             layer = layer.resize((max(1, int(layer.width * ratio)), target_h), Image.LANCZOS)
         # 左对齐原框左边，垂直居中
         py = y0 + ((y1 - y0) - layer.height) // 2
-        if x0 + layer.width > W:
-            report.append((src, item["text"], "overflow"))
-            continue
+        avail = W - x0
+        if layer.width > avail:
+            # 新品牌名更长（如 柠檬科技→数脑思科技）在右边缘会超出图宽：等比缩到放得下，而不是放弃（放弃会残留旧品牌）
+            ratio = avail / layer.width
+            nh = int(layer.height * ratio)
+            if nh < 6:
+                report.append((src, item["text"], "overflow"))
+                continue
+            layer = layer.resize((avail, nh), Image.LANCZOS)
+            py = y0 + ((y1 - y0) - layer.height) // 2
         im.paste(layer, (x0, py), layer)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im.save(dst, quality=90)

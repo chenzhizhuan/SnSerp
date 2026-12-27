@@ -200,7 +200,8 @@ public class ScmTradeDocService {
                     r.discountRate(), r.discountAmount()));
         }
         ScmOrder order = orderService.createDirect(kind.getOrderKind(), new OrderRequest(req.partnerId(), req.bizDate(), req.bizDate(),
-                req.warehouseId(), req.remark(), lines, null, null, null, null, req.wholeDiscount(), req.invoiceKind()), req.salesmanId(),
+                req.warehouseId(), req.remark(), lines, null, null, null, null, req.wholeDiscount(), req.invoiceKind(),
+                kind == TradeKind.SALES_OUT ? req.freightSettle() : null), req.salesmanId(),
                 kind.isReturns(), origin == null);
         // 订单明细按插入顺序与请求的普通明细一一对应，买赠促销生成的赠品行在其后
         List<ScmOrderItem> orderItems = orderItemMapper.selectByOrderId(order.getId());
@@ -243,7 +244,8 @@ public class ScmTradeDocService {
             // 客户或订单有未完成的「暂缓发货」事项（业务参数为禁止时）
             docNoteService.checkBeforeShipment(order);
         }
-        Freight freight = checkFreight(kind, req);
+        FreightSettle preference = salesFreightSettle(kind, req, order);
+        Freight freight = checkFreight(kind, req, preference);
         FreightBearer freightBearer = freight == null ? null : freight.bearer();
         if (req.orderDiscount() != null && kind != TradeKind.PURCHASE_IN) {
             throw new BizException("scm.error.orderDiscountOnlyPurchaseIn");
@@ -292,7 +294,7 @@ public class ScmTradeDocService {
             BigDecimal shareFc = !kind.isReturns() ? share : OrderLineAmounts.returnShare(orderItem, r.qty(), amountFc);
             sharesFc.add(Decimals.nz(shareFc));
             ScmTradeDocItem item = toItem(kind, r, orderItem, rate(order), amountFc, shareFc);
-            if (lineWarehouse && r.warehouseId() != null && !r.warehouseId().equals(req.warehouseId())) {
+            if (lineWarehouse && !orderItem.isVirtualGoods() && r.warehouseId() != null && !r.warehouseId().equals(req.warehouseId())) {
                 item.setWarehouseId(r.warehouseId());
             }
             items.add(item);
@@ -316,23 +318,10 @@ public class ScmTradeDocService {
 
         // 小规模纳税人：采购的进项税额不能抵扣，入库成本按含税金额
         boolean taxInCost = kind.getOrderKind() == OrderKind.PURCHASE && companyProfile.smallScale();
-        // 实时库存成本：带上成本单价、业务单价（不含税）和往来单位
-        StockDocRequest stockReq = stockCosts.enrich(kind, order, items, taxInCost, new StockDocRequest(kind.getStockBizType().name(),
-                req.warehouseId(), null, req.bizDate(), req.remark(),
-                items.stream().map(ScmTradeDocService::toStockItem).toList()));
-        if (kind == TradeKind.PURCHASE_RETURN) {
-            // 退货先解冻该订单的不合格、待检库存
-            holdService.releaseForReturn(order.getId(), holdLines(req.warehouseId(), items));
-        }
-        if (kind == TradeKind.SALES_OUT) {
-            // 先核销本订单的预留，出库不受自己的预留限制
-            items.forEach(i -> reservationService.consume(i.getOrderItemId(), warehouseOf(i, req.warehouseId()), i.getQty()));
-        }
-        WmsStockDoc stockDoc = stockDocService.createConfirmed(kind.getStockKind(), stockReq, docNo);
-        if (kind == TradeKind.PURCHASE_IN) {
-            // 需要来料检验的物料冻结为待检，检验合格后放行
-            holdService.holdForInspection(docNo, order.getId(), order.getPartnerId(), holdLines(req.warehouseId(), items));
-        }
+        // 虚拟商品（服务项目）不管库存：不进入仓库出入库单，不扣库存、不校验库存、不预留、不生成库存流水，出库成本为 0；
+        // 全部是虚拟商品时不生成仓库出入库单（wms_doc_id 为空）
+        List<ScmTradeDocItem> stockItems = items.stream().filter(i -> !orderItems.get(i.getOrderItemId()).isVirtualGoods()).toList();
+        WmsStockDoc stockDoc = stockItems.isEmpty() ? null : confirmStock(kind, req, order, stockItems, docNo, taxInCost);
 
         LoginUser user = SecurityUtils.getLoginUser();
         Long deptId = origin != null ? origin.deptId() : user.deptId();
@@ -349,8 +338,8 @@ public class ScmTradeDocService {
         doc.setCurrency(order.getCurrency() == null ? baseCurrency.code() : order.getCurrency());
         doc.setExchangeRate(rate(order));
         doc.setAmountFc(Decimals.sum(amountsFc, a -> a));
-        doc.setWmsDocId(stockDoc.getId());
-        doc.setWmsDocNo(stockDoc.getDocNo());
+        doc.setWmsDocId(stockDoc == null ? null : stockDoc.getId());
+        doc.setWmsDocNo(stockDoc == null ? null : stockDoc.getDocNo());
         doc.setRemark(req.remark());
         doc.setReplenish(kind.isReturns() && Boolean.TRUE.equals(req.replenish()) ? 1 : 0);
         doc.setTaxInCost(taxInCost);
@@ -362,7 +351,7 @@ public class ScmTradeDocService {
         doc.setFreightBearer(freightBearer);
         doc.setFreightCost(freightCost);
         doc.setCarrierSupplierId(freight == null ? null : freight.carrierId());
-        doc.setFreightSettle(freight == null ? null : freight.settle());
+        doc.setFreightSettle(freight == null ? preference : freight.settle());
         doc.setFreightAccountId(freight == null ? null : freight.accountId());
         doc.setDeptId(deptId);
         // 制单人：草稿的制单人（为空时由插件填当前用户）；审核人为当前用户
@@ -395,6 +384,31 @@ public class ScmTradeDocService {
     }
 
     /**
+     * 生成并确认仓库的出入库单（实物明细），带上实时库存成本：成本单价、业务单价（不含税）和往来单位
+     *
+     * @param stockItems 实物明细（不含虚拟商品）
+     */
+    private WmsStockDoc confirmStock(TradeKind kind, TradeDocRequest req, ScmOrder order, List<ScmTradeDocItem> stockItems, String docNo, boolean taxInCost) {
+        StockDocRequest stockReq = stockCosts.enrich(kind, order, stockItems, taxInCost, new StockDocRequest(kind.getStockBizType().name(),
+                req.warehouseId(), null, req.bizDate(), req.remark(),
+                stockItems.stream().map(ScmTradeDocService::toStockItem).toList()));
+        if (kind == TradeKind.PURCHASE_RETURN) {
+            // 退货先解冻该订单的不合格、待检库存
+            holdService.releaseForReturn(order.getId(), holdLines(req.warehouseId(), stockItems));
+        }
+        if (kind == TradeKind.SALES_OUT) {
+            // 先核销本订单的预留，出库不受自己的预留限制
+            stockItems.forEach(i -> reservationService.consume(i.getOrderItemId(), warehouseOf(i, req.warehouseId()), i.getQty()));
+        }
+        WmsStockDoc stockDoc = stockDocService.createConfirmed(kind.getStockKind(), stockReq, docNo);
+        if (kind == TradeKind.PURCHASE_IN) {
+            // 需要来料检验的物料冻结为待检，检验合格后放行
+            holdService.holdForInspection(docNo, order.getId(), order.getPartnerId(), holdLines(req.warehouseId(), stockItems));
+        }
+        return stockDoc;
+    }
+
+    /**
      * 记录采购运费生成的应付单。由财务模块处理 {@link PurchaseFreightEvent} 时调用，与入库同一事务
      */
     public void bindFreightBill(Long docId, Long billId) {
@@ -414,6 +428,14 @@ public class ScmTradeDocService {
                 .set(ScmTradeDoc::getFreightPartnerBillId, partnerBillId)
                 .set(ScmTradeDoc::getFreightIoId, ioId)
                 .eq(ScmTradeDoc::getId, docId));
+    }
+
+    /** 本次出库优先，未指定时沿用销售订单。未登记运费时也保留偏好，供后续物流发运使用。 */
+    static FreightSettle salesFreightSettle(TradeKind kind, TradeDocRequest req, ScmOrder order) {
+        if (kind != TradeKind.SALES_OUT) {
+            return null;
+        }
+        return req.freightSettle() != null || order == null ? req.freightSettle() : order.getFreightSettle();
     }
 
     /**
@@ -437,7 +459,7 @@ public class ScmTradeDocService {
      *
      * @return 没有运费时为 null
      */
-    static Freight normalizeFreight(TradeKind kind, TradeDocRequest req) {
+    static Freight normalizeFreight(TradeKind kind, TradeDocRequest req, FreightSettle preference) {
         if (!req.hasFreight()) {
             return null;
         }
@@ -462,7 +484,10 @@ public class ScmTradeDocService {
         if (kind == TradeKind.SALES_RETURN) {
             return new Freight(bearer, null, null, null);
         }
-        FreightSettle settle = req.freightSettle() == null ? FreightSettle.CASH : req.freightSettle();
+        FreightSettle settle = preference != null ? preference : req.freightSettle();
+        if (settle == null) {
+            settle = FreightSettle.CASH;
+        }
         return new Freight(bearer, settle, req.carrierSupplierId(), settle == FreightSettle.CASH ? req.freightAccountId() : null);
     }
 
@@ -471,8 +496,8 @@ public class ScmTradeDocService {
      *
      * @return 运费，没有运费时为 null
      */
-    private Freight checkFreight(TradeKind kind, TradeDocRequest req) {
-        Freight freight = normalizeFreight(kind, req);
+    private Freight checkFreight(TradeKind kind, TradeDocRequest req, FreightSettle preference) {
+        Freight freight = normalizeFreight(kind, req, preference);
         if (freight == null) {
             return null;
         }
@@ -543,9 +568,11 @@ public class ScmTradeDocService {
         ScmTradeDocItem item = new ScmTradeDocItem();
         item.setOrderItemId(orderItem.getId());
         item.setMaterialId(orderItem.getMaterialId());
-        item.setLocationId(locationOrNone(r.locationId()));
+        // 虚拟商品（服务项目）没有库位、批次、序列号
+        boolean virtual = orderItem.isVirtualGoods();
+        item.setLocationId(virtual ? locationOrNone(null) : locationOrNone(r.locationId()));
         // 按物料的管理方式规范批次、序列号（与仓库单据一致）
-        boolean batchManaged = Integer.valueOf(1).equals(orderItem.getBatchEnabled());
+        boolean batchManaged = !virtual && Integer.valueOf(1).equals(orderItem.getBatchEnabled());
         item.setBatchNo(batchManaged ? batchOrNone(r.batchNo()) : NO_BATCH);
         if (kind == TradeKind.PURCHASE_IN && batchManaged) {
             item.setProductionDate(r.productionDate());
@@ -574,7 +601,7 @@ public class ScmTradeDocService {
             item.setDiscountAmount(BigDecimal.ZERO);
         }
         item.setWeight(proportion(orderItem.getWeight(), r.qty(), orderItem.getQty(), 4));
-        item.setSerialNos(Integer.valueOf(1).equals(orderItem.getSerialEnabled()) ? joinSerials(splitSerials(r.serialNos())) : null);
+        item.setSerialNos(!virtual && Integer.valueOf(1).equals(orderItem.getSerialEnabled()) ? joinSerials(splitSerials(r.serialNos())) : null);
         item.setRemark(r.remark());
         return item;
     }

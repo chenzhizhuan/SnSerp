@@ -1,5 +1,7 @@
 # 数据库升级脚本
 
+本目录下的 SQL 文件适用于 MySQL。PostgreSQL 请使用 [postgresql 子目录](postgresql/) 中的增量脚本，操作步骤见 [PostgreSQL 部署与维护](../../docs/postgresql.md)。
+
 `sql/init.sql` 始终是最新版本的完整建表与初始数据脚本，**全新安装只执行 init.sql**，不需要执行这里的脚本。
 
 已经在使用的数据库升级到新版本时，按文件名（日期）顺序执行**部署之后**新增的脚本。所有脚本都可以重复执行，已经执行过的部分会自动跳过，不确定是否执行过时直接再执行一次即可。
@@ -54,6 +56,9 @@
 | `20261217_material_volume.sql` | 物料单位体积（m³），未维护时为空，用于出入库运输估算 |
 | `20261217_pos.sql` | POS 销售出库和收款关联，防止重复结账。沿用销售出库与收款单权限 |
 | `20261220_shipment_self.sql` | 将已有的承运商 SELF（自提 / 自送）标为内置，发货时可不填运单号。升级后清空字典数据缓存 |
+| `20261223_delivery_freight.sql` | 销售订单默认运费结算方式、物流发运现结账户和支出单关联（#199）。PostgreSQL 请改用 [专用脚本](postgresql/20261223_delivery_freight.sql)。历史单据不重算 |
+| `20261224_project_tax.sql` | 项目税率取消固定的 6% 默认值，已有项目保留原值（#200）。[PostgreSQL 脚本](postgresql/20261224_project_tax.sql) |
+| `20261224_material_stock.sql` | 增加独立库存属性，原有物料保持库存型（#202）。[PostgreSQL 脚本](postgresql/20261224_material_stock.sql) |
 
 之后的变更按 `YYYYMMDD_名称.sql`（变更当天的日期）新增，并在上表中登记。
 

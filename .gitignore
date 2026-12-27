@@ -70,3 +70,5 @@ __pycache__/
 
 # ·şÎñÆ÷±¾µØÄ¿Â¼£ºÊÖ²á¹¹½¨²úÎï scp µ½·şÎñÆ÷ docker/manual£¬²»Èë¿â
 /docker/manual/
+# ç”± scripts/generate_postgresql.py ç”Ÿæˆ
+/sql/init-postgresql.sql

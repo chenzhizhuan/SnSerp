@@ -53,6 +53,9 @@
             </div>
           </a-descriptions-item>
           <a-descriptions-item v-if="detail.contractNo" :label="$t('scm.order.contract')">{{ detail.contractNo }}</a-descriptions-item>
+          <a-descriptions-item v-if="detail.freightSettle" :label="$t('scm.freight.defaultSettle')">
+            <DictTag type="scm_freight_settle" :value="detail.freightSettle" />
+          </a-descriptions-item>
           <a-descriptions-item v-if="detail.invoiceKind" :label="$t('scm.taxRate.invoiceKind')">
             <DictTag type="scm_invoice_kind" :value="detail.invoiceKind" />
           </a-descriptions-item>
@@ -507,6 +510,7 @@ const actions = computed(() => {
             salesOrderNo: d.orderNo,
             customerId: d.partnerId,
             contractAmount: d.totalAmount,
+            invoiceKind: d.invoiceKind || undefined,
             name: `${d.partnerName || ''} ${d.orderNo}`.trim()
           }
         })

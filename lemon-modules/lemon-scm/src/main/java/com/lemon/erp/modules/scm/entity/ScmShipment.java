@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.lemon.erp.common.base.BaseEntity;
 import com.lemon.erp.modules.scm.model.FreightBearer;
+import com.lemon.erp.modules.scm.model.FreightSettle;
 import com.lemon.erp.modules.scm.model.ShipmentStatus;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -38,7 +39,19 @@ public class ScmShipment extends BaseEntity {
     /** 运费承担：本公司承担（销售费用）/ 客户承担（代垫，计入客户应收） */
     private FreightBearer freightBearer;
 
-    /** 承运商（供应商），有运费时生成应付单 */
+    private FreightSettle freightSettle;
+
+    /** 兼容已生成承运商应付单、但没有保存结算方式的历史发运单。 */
+    public FreightSettle getFreightSettle() {
+        return freightSettle == null && freightBillId != null ? FreightSettle.MONTHLY : freightSettle;
+    }
+
+    private Long freightAccountId;
+
+    /** 发运时生成的现结支出单，出库时已登记的运费仍从出库单联查 */
+    private Long freightIoId;
+
+    /** 承运商（供应商），月结时生成应付单 */
     private Long carrierSupplierId;
 
     /** 运费应付单 */

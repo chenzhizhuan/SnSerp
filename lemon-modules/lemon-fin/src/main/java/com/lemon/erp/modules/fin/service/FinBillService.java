@@ -20,6 +20,7 @@ import com.lemon.erp.common.result.PageResult;
 import com.lemon.erp.modules.fin.dto.AgingRow;
 import com.lemon.erp.modules.fin.dto.BillQuery;
 import com.lemon.erp.modules.fin.dto.BillRequest;
+import com.lemon.erp.modules.fin.dto.BillVoucherPreview;
 import com.lemon.erp.modules.fin.entity.FinBill;
 import com.lemon.erp.modules.fin.entity.FinSettlementItem;
 import com.lemon.erp.modules.fin.mapper.FinBillMapper;
@@ -41,6 +42,7 @@ import com.lemon.erp.modules.scm.event.ShipmentShippedEvent;
 import com.lemon.erp.modules.scm.model.ShipmentStatus;
 import com.lemon.erp.modules.scm.event.TradeDocConfirmedEvent;
 import com.lemon.erp.modules.scm.model.FreightBearer;
+import com.lemon.erp.modules.scm.model.FreightSettle;
 import com.lemon.erp.modules.scm.model.OrderKind;
 import com.lemon.erp.modules.scm.model.TradeKind;
 import com.lemon.erp.modules.scm.service.ScmCustomerService;
@@ -289,14 +291,14 @@ public class FinBillService {
     /**
      * 发运单发货，与发货在同一事务：
      * <ul>
-     *   <li>指定了承运商时生成承运商应付单：本公司承担 借 销售运费 / 贷 应付账款；客户承担 借 代垫运费 / 贷 应付账款</li>
+     *   <li>非现结且指定了承运商时生成承运商应付单：本公司承担 借 销售运费 / 贷 应付账款；客户承担 借 代垫运费 / 贷 应付账款</li>
      *   <li>客户承担（代垫）时生成客户的代垫运费应收单（来源 SHIPMENT，不含税额）：借 应收账款 / 贷 代垫运费，不是销售收入，不影响毛利</li>
      * </ul>
      */
     @EventListener
     public void onShipmentShipped(ShipmentShippedEvent e) {
         boolean customer = e.bearer() == FreightBearer.CUSTOMER;
-        if (e.carrierId() != null) {
+        if (e.settle() != FreightSettle.CASH && e.carrierId() != null) {
             FinBill bill = newBill(BillKind.AP, e.carrierId(), BillSource.SHIPMENT, e.shipmentId(), e.shipNo(), e.shipDate(),
                     e.shipDate().plusDays(paymentDays(BillKind.AP, e.carrierId())), e.freight(), BigDecimal.ZERO);
             bill.setExpenseAccountId(accountRules.accountId(customer ? AccountRole.FREIGHT_ADVANCE : AccountRole.SALES_FREIGHT));
@@ -419,21 +421,48 @@ public class FinBillService {
         billMapper.insert(bill);
     }
 
-    /**
-     * 为业务生成的单据逐张生成凭证（未审核），已生成的、金额为 0 的（整单赠品等，无需凭证）跳过
-     *
-     * @return 生成的凭证数
-     */
-    @Transactional
-    public int generateVouchers(List<Long> ids) {
-        int count = 0;
+    private List<FinBill> pendingVouchers(BillKind kind, List<Long> ids) {
+        List<FinBill> pending = new ArrayList<>();
         for (FinBill bill : billMapper.selectByIds(ids)) {
+            if (bill.getKind() != kind) {
+                throw new BizException("fin.text.documentKindDoesNotMatch");
+            }
             if (bill.getVoucherId() != null || bill.zeroAmount()) {
                 continue;
             }
             if (bill.getSourceType() == BillSource.MANUAL) {
                 throw new BizException("fin.error.manuallyEnteredOpeningDocumentDoesNot", bill.getBillNo());
             }
+            pending.add(bill);
+        }
+        return pending;
+    }
+
+    /** 复用制证分录和合并规则，按单据分别展示科目，批量加载科目名称。 */
+    @Transactional(readOnly = true)
+    public List<BillVoucherPreview> previewVouchers(BillKind kind, List<Long> ids) {
+        Map<FinBill, List<VoucherLine>> groups = new LinkedHashMap<>();
+        for (FinBill bill : pendingVouchers(kind, ids)) {
+            groups.put(bill, FinVoucherService.merge(lines(bill)));
+        }
+        if (groups.isEmpty()) {
+            return List.of();
+        }
+        var accounts = accountService.requireLeaves(groups.values().stream().flatMap(List::stream)
+                .map(VoucherLine::accountId).distinct().toList());
+        List<BillVoucherPreview> previews = new ArrayList<>();
+        groups.forEach((bill, entries) -> previews.add(new BillVoucherPreview(bill.getId(), bill.getBillNo(), entries.stream().map(line -> {
+            var account = accounts.get(line.accountId());
+            return new BillVoucherPreview.Entry(account.getCode(), account.getName(), line.debit(), line.credit());
+        }).toList())));
+        return previews;
+    }
+
+    /** 为业务生成的单据逐张生成凭证（未审核），返回实际生成张数。 */
+    @Transactional
+    public int generateVouchers(BillKind kind, List<Long> ids) {
+        int count = 0;
+        for (FinBill bill : pendingVouchers(kind, ids)) {
             Long voucherId = voucherService.createGenerated(bill.getBillDate(),
                     bill.getKind().voucherSource(), bill.getBillNo(), lines(bill));
             billMapper.update(Wrappers.<FinBill>lambdaUpdate().set(FinBill::getVoucherId, voucherId).eq(FinBill::getId, bill.getId()));

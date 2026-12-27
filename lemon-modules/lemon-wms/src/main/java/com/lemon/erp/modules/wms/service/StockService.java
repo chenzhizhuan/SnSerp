@@ -1,6 +1,7 @@
 package com.lemon.erp.modules.wms.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.lemon.erp.framework.data.ConcurrentInsert;
 import com.lemon.erp.framework.data.Queries;
 import com.lemon.erp.common.exception.BizException;
 import com.lemon.erp.common.i18n.Messages;
@@ -67,6 +68,7 @@ public class StockService {
             .thenComparingLong(StockChange::locationId)
             .thenComparing(StockChange::batchNo);
 
+    private final ConcurrentInsert concurrentInsert;
     private final WmsStockMapper stockMapper;
     private final WmsMaterialMapper materialMapper;
     private final WmsBatchMapper batchMapper;
@@ -102,6 +104,8 @@ public class StockService {
         materials.values().stream().filter(WmsMaterial::isTemplateMaterial).findFirst().ifPresent(m -> {
             throw new BizException("wms.error.multiVariantStyleSelectSpecificVariant", m.getCode(), m.getName());
         });
+        // 虚拟商品（服务项目）不管库存：业务单据生成库存变动前已排除，这里兜底
+        materials.values().forEach(WmsMaterialService::checkStockable);
         Long userId = SecurityUtils.getUserId();
         LocalDateTime now = LocalDateTime.now();
         List<StockFlow> flows = new ArrayList<>(sorted.size());
@@ -167,7 +171,7 @@ public class StockService {
         stock.setQty(c.qty());
         stock.setFrozenQty(BigDecimal.ZERO);
         try {
-            stockMapper.insert(stock);
+            concurrentInsert.execute(stock, stockMapper::insert);
         } catch (DuplicateKeyException e) {
             // 并发确认的另一张单据刚好插入了同一库存记录，改为累加
             stockMapper.increase(c.warehouseId(), c.locationId(), c.materialId(), c.batchNo(), c.qty());
